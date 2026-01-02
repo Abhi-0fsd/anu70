@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designer Photo Frame – Product Details</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#eef6ff;
+}
+
+.page-wrapper{
+  max-width:1500px;
+  margin:auto;
+  background:#fff;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
+}
+
+.container{
+  display:flex;
+  gap:35px;
+}
+
+.left-section{
+  display:flex;
+  gap:18px;
+  width:55%;
+}
+
+.thumb-column{
+  width:110px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.thumb, .video-thumb video{
+  width:100%;
+  height:105px;
+  border-radius:12px;
+  object-fit:cover;
+  cursor:pointer;
+  border:2px solid transparent;
+  box-shadow:0 3px 8px rgba(0,0,0,.15);
+  transition:.3s;
+}
+
+.thumb:hover,
+.thumb.active,
+.video-thumb.active video{
+  border-color:#0099ff;
+  transform:scale(1.05);
+}
+
+.main-media{
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.video-thumb{
+  position:relative;
+  cursor:pointer;
+}
+
+.play-icon{
+  position:absolute;
+  top:35px;
+  left:35px;
+  width:40px;
+  height:40px;
+  background:#00000090;
+  border-radius:50%;
+  color:#fff;
+  text-align:center;
+  line-height:40px;
+  font-size:20px;
+  pointer-events:none;
+}
+
+.right{ flex:1; }
+
+.product-title{
+  font-size:30px;
+  font-weight:bold;
+}
+
+.final-price{
+  font-size:32px;
+  font-weight:700;
+  color:#0b8a0b;
+  margin-top:10px;
+}
+
+.sub-price-line{
+  margin-top:5px;
+  font-size:22px;
+}
+
+.old-price{
+  text-decoration:line-through;
+  color:#777;
+}
+
+.discount{
+  color:#ff3b30;
+  font-weight:600;
+}
+
+.button{
+  display:inline-block;
+  width:180px;
+  padding:14px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  cursor:pointer;
+  text-align:center;
+  text-decoration:none;
+  margin-bottom:12px;
+}
+
+.buy{ background:#ff9800; } /* Buy Now button orange */
+.cart{ background:#1fbf4a; } /* Add to Cart green */
+
+@media(max-width:768px){
+  .container{ flex-direction:column; }
+  .left-section{ width:100%; flex-direction:column; align-items:center; }
+  .thumb-column{ flex-direction:row; width:100%; overflow-x:auto; }
+  .thumb, .video-thumb video{ width:90px; height:90px; }
+}
+</style>
+
+<script>
+// CHANGE MAIN MEDIA
+function changeImg(src, isVideo = false, event = null) {
+  const box = document.getElementById("mainBox");
+
+  if (isVideo) {
+    box.innerHTML = `
+      <video class="main-media" controls autoplay muted playsinline>
+        <source src="${src}" type="video/mp4">
+      </video>
+    `;
+  } else {
+    box.innerHTML = `<img src="${src}" class="main-media">`;
+  }
+
+  // Remove active class from all thumbnails
+  document.querySelectorAll(".thumb, .video-thumb").forEach(t => t.classList.remove("active"));
+
+  // Add active class to clicked thumbnail
+  if (event) {
+    event.currentTarget.classList.add("active");
+  }
+}
+
+// PRODUCT DATA
+const productData = {
+  name: "Designer Photo Frame",
+  mrp: 600,
+  current: 500
+};
+
+const discountPercent = Math.round(((productData.mrp - productData.current) / productData.mrp) * 100);
+
+window.onload = () => {
+  document.getElementById("title").textContent = productData.name;
+  document.getElementById("current").textContent = productData.current;
+  document.getElementById("mrp").textContent = productData.mrp;
+  document.getElementById("discount").textContent = discountPercent;
+}
+</script>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+  <div class="container">
+
+    <!-- LEFT SECTION -->
+    <div class="left-section">
+
+      <!-- THUMBNAILS -->
+      <div class="thumb-column">
+
+        <img class="thumb active"
+          src="https://i.postimg.cc/v81BtLGS/Whats-App-Image-2025-12-26-at-5-01-55-PM.jpg"
+          onclick="changeImg(this.src,false,event)">
+
+        <img class="thumb"
+          src="https://i.postimg.cc/mgSRSVKN/Whats-App-Image-2025-11-07-at-08-53-58-ee900066.jpg"
+          onclick="changeImg(this.src,false,event)">
+
+        <img class="thumb"
+          src="https://i.postimg.cc/Hxdw7ZqR/Whats-App-Image-2025-12-26-at-5-06-17-PM.jpg"
+          onclick="changeImg(this.src,false,event)">
+
+        <img class="thumb"
+          src="https://i.postimg.cc/Hnm5Bn5Q/IMG-20250922-WA0002.jpg"
+          onclick="changeImg(this.src,false,event)">
+
+        <!-- VIDEO THUMB -->
+        <div class="video-thumb"
+          onclick="changeImg('https://res.cloudinary.com/dtz0urit6/video/upload/f_webm,q_auto/cloudinary-tools-uploads/tubioitapmqed3nacchr.webm',true,event)">
+          <video muted>
+            <source src="https://res.cloudinary.com/dtz0urit6/video/upload/f_webm,q_auto/cloudinary-tools-uploads/tubioitapmqed3nacchr.webm">
+          </video>
+          <div class="play-icon">▶</div>
+        </div>
+
+      </div>
+
+      <!-- MAIN DISPLAY -->
+      <div style="flex:1" id="mainBox">
+        <img src="https://i.postimg.cc/v81BtLGS/Whats-App-Image-2025-12-26-at-5-01-55-PM.jpg" class="main-media">
+      </div>
+
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="right">
+
+      <h2 class="product-title" id="title"></h2>
+
+      <div class="final-price">
+        ₹<span id="current"></span>
+      </div><br>
+
+      <div class="sub-price-line">
+        <span class="old-price">₹<span id="mrp"></span></span>
+        <span class="discount">( <span id="discount"></span>% OFF )</span>
+      </div>
+
+      <p>
+        ✓ Perfect for Couples & Gifts<br>
+        ✓ Beautiful Warm Lighting<br>
+        ✓ Engraved Forever Memory
+      </p><br>
+
+      <a href="am9.html" class="button buy">Buy Now</a><br><br>
+      <a href="cart.html" class="button cart">Add to Cart</a><br><br>
+
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
